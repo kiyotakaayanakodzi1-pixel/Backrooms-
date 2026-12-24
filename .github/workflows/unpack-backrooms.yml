@@ -1,9 +1,10 @@
-
 name: Unpack KA Backrooms Project
 
 'on':
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'KA-Backrooms-Starter-v0.1.zip'
 
