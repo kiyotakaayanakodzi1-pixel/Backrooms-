@@ -94,7 +94,23 @@ jobs:
           PROJECT_DIR=$(dirname "$PROJECT_FILE")
           mkdir -p game
           cp -a "$PROJECT_DIR/." game/
+      - name: Enable Android texture compression
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="game/project.godot"
 
+          if grep -q '^\[rendering\]' "$PROJECT"; then
+            if grep -q '^textures/vram_compression/import_etc2_astc=' "$PROJECT"; then
+              sed -i 's/^textures\/vram_compression\/import_etc2_astc=.*/textures\/vram_compression\/import_etc2_astc=true/' "$PROJECT"
+            else
+              sed -i '/^\[rendering\]/a textures/vram_compression/import_etc2_astc=true' "$PROJECT"
+            fi
+          else
+            printf '\n[rendering]\ntextures/vram_compression/import_etc2_astc=true\n' >> "$PROJECT"
+          fi
+
+          grep -n 'import_etc2_astc' "$PROJECT"
       - name: Configure Android export
         shell: bash
         run: |
