@@ -1,7 +1,7 @@
 
 name: Unpack KA Backrooms Project
 
-on:
+'on':
   workflow_dispatch:
   push:
     paths:
